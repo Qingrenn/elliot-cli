@@ -1223,6 +1223,16 @@ task_groups:
       - task: timeseriesexam
         dataset: AutonLab/TimeSeriesExam1
 
+  timeseries-timesage-ev:
+    description: "TimeSage-EV easy tier (TimeSage-Series, arXiv 2608.14270): state identification on 20 periodically released public series (480 instances). Generative and strictly 0-shot, with the full CSV inlined. Scored by exact match on the answer label (upstream keypoint accuracy)."
+    suite: lm-eval-harness
+    metric: exact_match
+    n_shots: [0]
+    tasks:
+      - task: timesage_ev
+        dataset: TimeSage-Series/TimeSage-EV
+        subset: instances
+
   judgearena-default:
     description: "JudgeArena tasks used when no language filter is given."
     suite: judgearena

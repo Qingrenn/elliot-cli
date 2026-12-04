@@ -258,6 +258,42 @@ class TestTimeSeriesExamTask:
         assert ts_utils.doc_to_target(doc) == 1
 
 
+class TestTimeSageEVTask:
+    def test_group_wired_and_metric_mapped(self):
+        from oellm.results import _load_task_metrics
+        from oellm.task_groups import _expand_task_groups
+
+        expanded = _expand_task_groups(["timeseries-timesage-ev"])
+        assert [(r.task, r.n_shot, r.suite) for r in expanded] == [
+            ("timesage_ev", 0, "lm-eval-harness")
+        ]
+        assert _load_task_metrics()["timesage_ev"] == "exact_match"
+
+    def test_prompt_and_answer_matching(self):
+        utils = _load_task_utils("timesage_ev")
+        assert len(utils.SCENARIOS) == 20 and len(utils._INSTANCE_IDS) == 480
+        doc = {
+            "id": "noaa_cpc_oni_global_enso_phase/2025-01",
+            "scenario_id": "noaa_cpc_oni_global_enso_phase",
+            "question": "Q1: Which ENSO phase?",
+            "ground_truth": json.dumps({"enso_phase": "La Nina", "report": ""}),
+            "timeseries": "season,nino34_anomaly_c\nNDJ,-0.6\n",
+        }
+        text = utils.doc_to_text(doc)
+        assert text.index("NDJ,-0.6") < text.index("# Task")
+        assert "in your working directory" not in text
+        assert text.rstrip().endswith("`El Nino` / `La Nina` / `ENSO-Neutral`")
+
+        def score(reply):
+            return utils.process_results(doc, [reply])["exact_match"]
+
+        assert score("<think>ANSWER: El Nino</think>ANSWER: **La Niña**") == 1
+        assert score("ANSWER: La Nina\nANSWER: a short summary") == 1
+        assert score("It is La Nina, not ENSO-Neutral.") == 0  # last mention wins
+        assert score("ANSWER: El Nino") == 0
+        assert score("I cannot tell.") == 0
+
+
 class TestSpuriousRobustnessSuite:
     """Conformance for the OpenCLIP spurious-robustness contrib suite."""
 
