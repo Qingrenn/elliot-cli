@@ -31,6 +31,7 @@ it before comparing runs made with different versions.
 - lm-eval runs pass `--write_out` by default, and `--log_samples` saves every sample when requested.
 - Add MareNostrum 5 cluster (`marenostrum5`). Users need to export their own `ACCOUNT`, `EVAL_BASE_DIR` and `HF_HOME`. New optional cluster settings `QOS` and `CPUS_PER_TASK` required for MN5 to accept jobs and `SLURM_MEM: "none"` drops `--mem`.
 - NotSoTiny RTL benchmark contrib plugin (`notsotiny-26-07`, `notsotiny-25-12`) (#64).
+- `timeseries-timesage-ev` task group: TimeSage-EV easy tier (480 instances), scored by exact match on the answer label, which is upstream's keypoint-accuracy axis.
 
 ### Changed
 

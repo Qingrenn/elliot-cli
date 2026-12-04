@@ -172,8 +172,9 @@ Audio tasks also run through lmms-eval — use the general venv from [docs/VENV.
 |---|---|---|
 | `tabular-tabfact` | TabFact — is a statement entailed or refuted by a Wikipedia table (few-shot from the train split) | lm-eval (custom task) |
 | `timeseries-tsexam` | TimeSeriesExam — MCQ time-series understanding: trend, seasonality, anomalies, causality (strictly 0-shot) | lm-eval (custom task) |
+| `timeseries-timesage-ev` | TimeSage-EV (easy tier) — label the state of 20 periodically released public series from their full history; generative, scored by exact match on the answer (strictly 0-shot) | lm-eval (custom task) |
 
-Both are custom lm-eval task definitions shipped in [`custom_lm_eval_tasks/`](oellm/resources/custom_lm_eval_tasks/) — no plugin needed; see path 2 in the [Contributing Guide](oellm/contrib/CONTRIBUTING.md). TabFact's dataset is script-based, so schedule it with `--trust-remote-code`.
+All three are custom lm-eval task definitions shipped in [`custom_lm_eval_tasks/`](oellm/resources/custom_lm_eval_tasks/) — no plugin needed; see path 2 in the [Contributing Guide](oellm/contrib/CONTRIBUTING.md). TabFact's dataset is script-based, so schedule it with `--trust-remote-code`.
 
 ### Custom Benchmarks (contrib)
 
